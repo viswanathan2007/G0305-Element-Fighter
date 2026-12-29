@@ -1,10 +1,13 @@
 import { CANVAS_WIDTH, CANVAS_HEIGHT, ARENA_BOUNDS, MAX_DELTA_SECONDS } from './constants.js';
+import { GAME_STATES, createGameState, transitionTo } from './gameState.js';
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
 canvas.width = CANVAS_WIDTH;
 canvas.height = CANVAS_HEIGHT;
+
+const gameState = createGameState();
 
 const engineState = {
   elapsed: 0,
@@ -14,6 +17,18 @@ const engineState = {
 
 function update(dt) {
   engineState.elapsed += dt;
+  gameState.elapsed += dt;
+
+  if (gameState.screen === GAME_STATES.LEVEL_1_CLEAR) {
+    gameState.transitionTimer += dt;
+    if (gameState.transitionTimer >= 2.2) {
+      gameState.level = 2;
+      gameState.levelTargetsCleared = 0;
+      gameState.levelTargetsRequired = 14;
+      gameState.timer = 70;
+      transitionTo(gameState, GAME_STATES.LEVEL_2);
+    }
+  }
 }
 
 function renderBackground() {
