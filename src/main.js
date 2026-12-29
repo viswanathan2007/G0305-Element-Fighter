@@ -1,5 +1,6 @@
 import { CANVAS_WIDTH, CANVAS_HEIGHT, ARENA_BOUNDS, MAX_DELTA_SECONDS } from './constants.js';
 import { GAME_STATES, createGameState, transitionTo } from './gameState.js';
+import { InputManager } from './input.js';
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -8,6 +9,7 @@ canvas.width = CANVAS_WIDTH;
 canvas.height = CANVAS_HEIGHT;
 
 const gameState = createGameState();
+const input = new InputManager(canvas);
 
 const engineState = {
   elapsed: 0,
@@ -80,6 +82,7 @@ function gameLoop(timestamp) {
 
   update(dt);
   render();
+  input.endFrame();
   requestAnimationFrame(gameLoop);
 }
 
